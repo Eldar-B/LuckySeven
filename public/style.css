@@ -37,6 +37,7 @@ footer {
     margin-top: 50px;
     color: #555555;
 }
+
 /* Поля ввода имени и пароля */
 input {
     width: 80%;
@@ -61,4 +62,31 @@ a:hover {
 #message {
     margin-top: 15px;
     font-weight: bold;
+}
+
+/* Блок с информацией о пользователе */
+.user-info {
+    background-color: #eeeeee;
+    padding: 15px;
+    margin: 20px 0;
+    border-radius: 8px;
+    text-align: left;
+}
+
+/* Выделяем важные данные аккаунта */
+.user-info span {
+    font-weight: bold;
+    color: #222222;
+}
+
+/* Линия между разделами */
+hr {
+    border: 1px solid #dddddd;
+    margin: 25px 0;
+}
+
+/* Нижняя часть страницы */
+footer {
+    margin-top: 40px;
+    color: #555555;
 }
