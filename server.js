@@ -197,6 +197,143 @@ app.post('/logout', (req, res) => {
         });
     });
 });
+
+// Получение пользователя по ID из текущей сессии
+function findCurrentUser(req) {
+    const users = getUsers();
+
+    const user = users.find(
+        item => item.id === req.session.userId
+    );
+
+    return { users, user };
+}
+
+// Игровой автомат
+app.post('/spin', (req, res) => {
+    try {
+        // Проверяем, авторизован ли игрок
+        const { users, user } = findCurrentUser(req);
+
+        if (!user) {
+            return res.status(401).json({
+                message: 'Сначала войдите в аккаунт!'
+            });
+        }
+
+        // Получаем ставку от игрока
+        const bet = Number(req.body.bet);
+
+        // Проверяем правильность ставки
+        if (!Number.isInteger(bet) || bet < 1) {
+            return res.status(400).json({
+                message: 'Ставка должна быть целым числом больше нуля!'
+            });
+        }
+
+        // Проверяем, хватает ли игроку монет
+        if (bet > user.balance) {
+            return res.status(400).json({
+                message: 'Недостаточно монет для ставки!'
+            });
+        }
+
+        // Символы, которые могут выпасть на барабанах
+        const symbols = ['7', '🍒', '🍋', '🍀', '💎'];
+
+        // Случайно выбираем три символа
+        const result = [];
+
+        for (let i = 0; i < 3; i++) {
+            const randomIndex = Math.floor(
+                Math.random() * symbols.length
+            );
+
+            result.push(symbols[randomIndex]);
+        }
+
+        // Сначала вычитаем ставку из баланса
+        user.balance -= bet;
+
+        let winnings = 0;
+        let message = 'К сожалению, вы проиграли!';
+
+        // Проверяем комбинацию трёх одинаковых символов
+        if (result[0] === result[1] && result[1] === result[2]) {
+
+            // Три семёрки дают выигрыш в 10 раз больше ставки
+            if (result[0] === '7') {
+                winnings = bet * 10;
+                message = 'ДЖЕКПОТ! Три семёрки!';
+            } else {
+                winnings = bet * 5;
+                message = 'Отлично! Три одинаковых символа!';
+            }
+
+        } else if (
+            result[0] === result[1] ||
+            result[0] === result[2] ||
+            result[1] === result[2]
+        ) {
+            // Два одинаковых символа дают двойную ставку
+            winnings = bet * 2;
+            message = 'Неплохо! Выпала пара одинаковых символов!';
+        }
+
+        // Добавляем выигрыш к балансу
+        user.balance += winnings;
+
+        // Сохраняем новый баланс в JSON-файле
+        saveUsers(users);
+
+        res.json({
+            result: result,
+            balance: user.balance,
+            winnings: winnings,
+            message: message
+        });
+
+    } catch (error) {
+        console.error('Ошибка игры:', error);
+
+        res.status(500).json({
+            message: 'Произошла ошибка во время игры.'
+        });
+    }
+});
+
+
+// Бесплатное пополнение баланса
+app.post('/add-money', (req, res) => {
+    try {
+        const { users, user } = findCurrentUser(req);
+
+        if (!user) {
+            return res.status(401).json({
+                message: 'Сначала войдите в аккаунт!'
+            });
+        }
+
+        // Добавляем игроку 500 виртуальных монет
+        user.balance += 500;
+
+        // Сохраняем обновлённый баланс
+        saveUsers(users);
+
+        res.json({
+            message: 'Вы получили 500 бесплатных монет!',
+            balance: user.balance
+        });
+
+    } catch (error) {
+        console.error('Ошибка пополнения:', error);
+
+        res.status(500).json({
+            message: 'Не удалось пополнить баланс.'
+        });
+    }
+});
+
 // Запускаем сервер
 app.listen(PORT, () => {
     console.log(`Сервер запущен: http://localhost:${PORT}`);

@@ -31,7 +31,38 @@
 
         <h3>Ваш аккаунт</h3>
 
-        <p>Здесь скоро появится игровой автомат Lucky Seven!</p>
+        <!-- Игровой автомат -->
+        <div class="slot-machine">
+
+            <h2>Игровой автомат</h2>
+
+            <!-- Три барабана автомата -->
+            <div class="slots">
+                <div class="slot" id="slot1">7</div>
+                <div class="slot" id="slot2">7</div>
+                <div class="slot" id="slot3">7</div>
+            </div>
+
+            <!-- Выбор размера ставки -->
+            <p>Ваша ставка:</p>
+
+            <input type="number" id="bet" value="100" min="1">
+
+            <br><br>
+
+            <button id="spinButton">Крутить!</button>
+
+            <!-- Здесь отображается результат игры -->
+            <p id="gameMessage">Удачи в игре!</p>
+
+            <hr>
+
+            <!-- Бесплатное пополнение баланса -->
+            <h3>Бесплатные монеты</h3>
+
+            <button id="addMoneyButton">Получить 500 монет</button>
+
+        </div>
 
         <!-- Кнопка выхода из аккаунта -->
         <button id="logoutButton">Выйти из аккаунта</button>

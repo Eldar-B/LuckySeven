@@ -90,3 +90,45 @@ footer {
     margin-top: 40px;
     color: #555555;
 }
+
+/* Основной блок игрового автомата */
+.slot-machine {
+    background-color: #f5f5f5;
+    padding: 20px;
+    margin-top: 25px;
+    border-radius: 10px;
+}
+
+/* Контейнер с тремя барабанами */
+.slots {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 25px 0;
+}
+
+/* Отдельный барабан */
+.slot {
+    background-color: white;
+    border: 2px solid #333333;
+    border-radius: 8px;
+    width: 75px;
+    height: 75px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 35px;
+    font-weight: bold;
+}
+
+/* Сообщение о результате игры */
+#gameMessage {
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+/* Поле для ставки */
+#bet {
+    text-align: center;
+    width: 100px;
+}
